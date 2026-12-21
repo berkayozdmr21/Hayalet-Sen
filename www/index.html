@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#15302B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Hayalat Sen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- simgeler -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.85 6 6.55.85-4.8 4.55 1.25 6.5L12 17.3l-5.85 3.2 1.25-6.5L2.6 9.45l6.55-.85z"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5v11.5l2.5-2 2.5 2 2.5-2 2.5 2 2.5-2 2.5 2V10A7.5 7.5 0 0 0 12 2.5z"/><circle cx="9.3" cy="10.2" r="1.25" class="eye"/><circle cx="14.7" cy="10.2" r="1.25" class="eye"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none"/></symbol>
+  </svg>
+
+  <canvas id="c"></canvas>
+
+  <!-- ANA EKRAN -->
+  <div id="home" class="screen">
+    <div class="home-inner">
+      <svg class="mark" viewBox="0 0 24 24"><use href="#i-ghost"/></svg>
+      <h1>Hayalat<br>Sen</h1>
+      <p class="tag">Geçmişin bugüne yardım eder.</p>
+      <button class="btn primary big" id="btnPlay">Devam et</button>
+      <button class="btn big" id="btnLevels">Seviyeler</button>
+      <div class="home-foot">
+        <button class="btn-link" id="btnSound">Ses açık</button>
+        <span id="homeStars"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEVİYE LİSTESİ -->
+  <div id="levels" class="screen hidden">
+    <header class="lv-head">
+      <button class="icon-btn" id="btnHome" aria-label="Ana ekran">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2>Seviyeler</h2>
+      <div class="star-total"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><span id="starTotal">0</span></div>
+    </header>
+    <div id="worldList"></div>
+  </div>
+
+  <!-- OYUN EKRANI -->
+  <div id="game" class="screen hidden">
+    <div id="hud">
+      <button class="icon-btn" id="btnMenu" aria-label="Seviyeler" title="Seviyeler">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+      </button>
+      <div id="titleBox">
+        <div id="lvlName">Seviye 1</div>
+        <div id="sub"><span id="pips"></span><span id="moveInfo"></span></div>
+        <div id="meter"><i id="meterFill"></i><b id="meterPar"></b></div>
+      </div>
+      <button class="icon-btn" id="btnHint" aria-label="İpucu" title="İpucu">
+        <svg viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1"/><path d="M12 17.6v.1"/><circle cx="12" cy="12" r="9"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRestart" aria-label="Seviyeyi baştan başlat" title="Seviyeyi baştan başlat">
+        <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg>
+      </button>
+    </div>
+
+    <div id="hintBar"></div>
+    <div id="toast"></div>
+
+    <div id="controls">
+      <button class="ctl" id="btnUndo" aria-label="Geri al">
+        <svg viewBox="0 0 24 24"><path d="M9 7H4.5V2.5"/><path d="M5 7a8 8 0 1 1-1.2 7"/></svg>
+        <span>Geri</span>
+      </button>
+      <button class="ctl" id="btnWait" aria-label="Bekle">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>Bekle</span>
+      </button>
+      <button class="ctl primary" id="btnDrop" aria-label="Hayalet bırak">
+        <svg viewBox="0 0 24 24" class="solid"><use href="#i-ghost"/></svg>
+        <span>Hayalet Bırak</span>
+      </button>
+      <button class="ctl" id="btnRound" aria-label="Turu başa al">
+        <svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 4.5v4h-4"/></svg>
+        <span>Tur Başı</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SEVİYE SONU -->
+  <div id="win" class="overlay hidden">
+    <div class="card" id="winCard">
+      <div class="stars" id="winStars"></div>
+      <h2 id="winTitle">Seviye geçildi</h2>
+      <p id="winStats"></p>
+      <div class="row">
+        <button class="btn" id="btnAgain">Tekrar</button>
+        <button class="btn primary" id="btnNext">Sonraki</button>
+      </div>
+      <button class="btn-link dark" id="btnToLevels">Seviyeler</button>
+    </div>
+  </div>
+
+  <script src="sim.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
