@@ -1,0 +1,10 @@
+{
+  "appId": "com.berkayozdemir.hayalatsen",
+  "appName": "Hayalat Sen",
+  "webDir": "www",
+  "backgroundColor": "#15302B",
+  "android": {
+    "backgroundColor": "#15302B",
+    "allowMixedContent": false
+  }
+}
